@@ -6,6 +6,10 @@ services:
     container_name: sensor_api
     ports:
       - "8000:8000"
+    environment:
+      HYT_API_KEY: ${HYT_API_KEY:-}
+      HYT_CSV_FILE: ${HYT_CSV_FILE:-sensor_data/datos_sensor.csv}
+      HYT_RATE_LIMIT: ${HYT_RATE_LIMIT:-60}
     volumes:
       - ./sensor_data:/app/sensor_data  # Montar solo el directorio sensor_data
     restart: unless-stopped

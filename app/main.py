@@ -16,11 +16,13 @@ app = FastAPI()
 
 API_KEY = os.environ.get("HYT_API_KEY", "")
 
-CSV_FILE = os.environ.get("HYT_CSV_FILE", "/app/sensor_data/datos_sensor.csv")
+CSV_FILE = os.environ.get("HYT_CSV_FILE", "sensor_data/datos_sensor.csv")
 _csv_lock = threading.Lock()
 
 if not os.path.exists(CSV_FILE):
-    os.makedirs(os.path.dirname(CSV_FILE), exist_ok=True)
+    csv_dir = os.path.dirname(CSV_FILE)
+    if csv_dir:
+        os.makedirs(csv_dir, exist_ok=True)
     with open(CSV_FILE, mode="w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["timestamp", "temperatura", "humedad"])

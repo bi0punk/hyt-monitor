@@ -143,8 +143,11 @@ Variables de entorno:
 | Variable | Default | Descripción |
 |---|---|---|
 | `HYT_API_KEY` | (vacío) | API Key para autenticación. Si no se define, se deshabilita la auth |
-| `HYT_CSV_FILE` | `/app/sensor_data/datos_sensor.csv` | Ruta del CSV |
+| `HYT_CSV_FILE` | `sensor_data/datos_sensor.csv` | Ruta del CSV (relativa al directorio de trabajo) |
 | `HYT_RATE_LIMIT` | `60` | Peticiones máximas por minuto por IP |
+
+Docker Compose toma estas variables desde `.env` o del entorno del host; en el contenedor
+los defaults coinciden con la tabla y el CSV se escribe en el volumen `./sensor_data`.
 
 ## Datos
 
@@ -166,8 +169,12 @@ CI: GitHub Actions sobre Python 3.12:
 - **test** — pytest
 
 ```bash
+pip install -r requirements.txt pytest httpx
 pytest -q
 ```
+
+`pytest` y `httpx` no forman parte de los requirements de runtime; se instalan aparte
+(como hace el workflow de CI) para ejecutar la suite.
 
 ## Licencia
 
